@@ -21,9 +21,14 @@ public class EmployeeController {
         return "Welcome";
     }
 
-    @GetMapping("/addBulk")
+    @PostMapping("/addBulk")
     public String addInBulk(@RequestBody List<Employee> employees){
         return employeeService.addEmployeeBulk(employees);
+    }
+
+    @PostMapping("/addEmp")
+    public String addEmp(@RequestBody Employee employee){
+        return employeeService.createNewEmployee(employee);
     }
 
     @GetMapping("/employees")

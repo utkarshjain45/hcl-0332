@@ -1,6 +1,7 @@
 package com.abes.hrmsdatabase.model;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -23,6 +24,7 @@ public class Employee {
     @JsonAlias({"id", "empId"})
     private Long empId;
 
+    @JsonAlias({"empName", "emp_name"})
     private String emp_name;
 
     private String stack;
@@ -67,6 +69,16 @@ public class Employee {
 
     public void setEmp_name(String emp_name) {
         this.emp_name = emp_name;
+    }
+
+    @JsonIgnore
+    public String getEmpName() {
+        return emp_name;
+    }
+
+    @JsonIgnore
+    public void setEmpName(String empName) {
+        this.emp_name = empName;
     }
 
     public String getStack() {

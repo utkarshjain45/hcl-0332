@@ -47,4 +47,20 @@ public class EmployeeService {
 
         return employeeRepository.save(e);
     }
+
+    public String createNewEmployee(Employee newEmp) {
+        employeeRepository.save(newEmp);
+        return "Employee is addedd successfully";
+    }
+
+    public Employee getEmployeeById(long empid) {
+        return employeeRepository.findById(empid).orElse(null);
+    }
+
+    public String verification(Employee emp) {
+        if (employeeRepository.existsByEmail(emp.getEmail())) {
+            return "";
+        }
+        return "";
+    }
 }

@@ -1,5 +1,6 @@
 package com.abes.hrmsdatabase.controller;
 
+import com.abes.hrmsdatabase.dto.MonthlyAttendanceResponse;
 import com.abes.hrmsdatabase.model.Attendance;
 import com.abes.hrmsdatabase.service.AttendanceService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,5 +40,21 @@ public class AttendanceController {
     @GetMapping("/all")
     public ResponseEntity<List<Attendance>> getAllAttendance(){
         return ResponseEntity.ok(attendanceService.getAllAttendance());
+    }
+
+    @GetMapping("/monthly")
+    public ResponseEntity<MonthlyAttendanceResponse> getMonthlyAttendance(
+            @RequestParam long empId,
+            @RequestParam int month,
+            @RequestParam int year) {
+        return ResponseEntity.ok(attendanceService.getMonthlyAttendance(empId, month, year));
+    }
+
+    @GetMapping("/monthly/{empId}")
+    public ResponseEntity<MonthlyAttendanceResponse> getMonthlyAttendanceByPath(
+            @PathVariable long empId,
+            @RequestParam int month,
+            @RequestParam int year) {
+        return ResponseEntity.ok(attendanceService.getMonthlyAttendance(empId, month, year));
     }
 }
