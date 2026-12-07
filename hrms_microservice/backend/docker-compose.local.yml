@@ -94,6 +94,25 @@ services:
     networks:
       - hrms-net
 
+  hrms-frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile.dev
+    container_name: hrms-frontend-local
+    env_file:
+      - .env.local
+    environment:
+      VITE_PROXY_TARGET: ${VITE_PROXY_TARGET:-http://hrms-api-gateway:8080}
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+    volumes:
+      - ../frontend:/app
+      - /app/node_modules
+    depends_on:
+      - hrms-api-gateway
+    networks:
+      - hrms-net
+
 volumes:
   mysql_local_data:
 

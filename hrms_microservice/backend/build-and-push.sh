@@ -4,12 +4,13 @@ set -e
 # Your Docker Hub username
 USERNAME="utkarshjain45"
 
-# List of services: "folder_name:image_name"
+# List of services: "folder_path:image_name"
 SERVICES=(
   "hrmsServiceDiscovery:hrms-service-discovery"
   "HRMSDatabase:hrms-database"
   "hrmsPayroll:hrms-payroll"
   "hrmsApiGateway:hrms-api-gateway"
+  "../frontend:hrms-frontend"
 )
 
 for ENTRY in "${SERVICES[@]}"; do
@@ -20,14 +21,18 @@ for ENTRY in "${SERVICES[@]}"; do
   echo "Building and pushing Docker image for: $IMAGE"
   echo "-----------------------------------------------"
 
-  cd "$DIR" || { echo "Directory $DIR not found! Skipping..."; continue; }
+  if [ ! -d "$DIR" ]; then
+    echo "Directory $DIR not found! Skipping..."
+    continue
+  fi
 
-  docker buildx build \
-    --platform linux/amd64 \
-    -t "$USERNAME/$IMAGE:latest" \
-    --push .
-
-  cd ..
+  (
+    cd "$DIR"
+    docker buildx build \
+      --platform linux/amd64 \
+      -t "$USERNAME/$IMAGE:latest" \
+      --push .
+  )
 done
 
 echo "-----------------------------------------------"
