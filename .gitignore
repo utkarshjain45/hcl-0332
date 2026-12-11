@@ -51,3 +51,6 @@ hs_err_pid*
 *.local
 
 .vscode
+
+node_modules
+hrms_project.pem
